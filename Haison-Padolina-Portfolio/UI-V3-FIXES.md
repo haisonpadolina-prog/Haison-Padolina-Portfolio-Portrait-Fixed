@@ -1,0 +1,1 @@
+UI v3 fixes: static center-frame portrait from the existing portrait sprite; removed cursor tracking; inline SVG carousel arrows; inline SVG system/light/dark icons. Both src/public and docs updated. Backend and database files unchanged. Note: the static image is extracted from the existing v2 sprite, not the original high-resolution upload.

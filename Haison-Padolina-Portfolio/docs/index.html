@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-layout="halftone" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haison Padolina — Full-Stack Web Developer</title>
+  <meta name="description" content="Haison Padolina — Full-Stack Web Developer & Full-Stack Developer from Laguna, Philippines. Building reliable systems for banks, SMEs, and the modern web.">
+
+  <!-- SEO: Search Console verification, canonical, link previews, structured data -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Haison Padolina — Full-Stack Web Developer">
+  <meta property="og:description" content="Full-Stack Web Developer and IT student from Nagcarlan, Laguna, Philippines.">
+  <meta property="og:site_name" content="Haison Padolina">
+  <meta property="og:image" content="./images/portrait-dither.webp">
+  <meta property="og:image:secure_url" content="./images/portrait-dither.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1536">
+  <meta property="og:image:alt" content="Haison Padolina">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Haison Padolina","alternateName":"Ice","jobTitle":"Full-Stack Web Developer","address":{"@type":"PostalAddress","addressLocality":"Nagcarlan","addressRegion":"Laguna","addressCountry":"PH"},"email":"mailto:haisonpadolina@gmail.com","url":"https://github.com/haisonpadolina-prog","sameAs":["https://github.com/haisonpadolina-prog","https://www.linkedin.com/in/haison-padolina-11869a431/","https://www.facebook.com/share/1DHbVJ5stJ/","https://www.instagram.com/ic3.sn/"]}}
+  </script>
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/images/favicon-512.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts and icons load without holding up the first paint, so a slow or stalled
+       third-party server (common in Facebook/Messenger in-app browsers) never leaves a blank page. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Geist+Pixel&family=Source+Serif+4:wght@400&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Geist+Pixel&family=Source+Serif+4:wght@400&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  </noscript>
+
+  <style>
+    /* ================================================================
+       THEME TOKENS
+       ================================================================ */
+    :root { --transition-theme: 380ms cubic-bezier(0.4, 0, 0.2, 1); }
+
+    html[data-theme="light"] {
+      --bg:           #ffffff;
+      --bg-page:      #f8f8f7;
+      --card:         #ffffff;
+      --card-soft:    #fafafa;
+      --border:       #e7e5e4;
+      --border-strong:#d6d3d1;
+      --text:         #18181b;
+      --text-soft:    #57534e;
+      --text-muted:   #78716c;
+      --text-faint:   #a8a29e;
+      --accent:       #2563eb;
+      --accent-soft:  rgba(37, 99, 235, 0.08);
+      --accent-text:  #1d4ed8;
+      --primary-btn-bg:    #18181b;
+      --primary-btn-text:  #ffffff;
+      --avatar-tint:  none;
+      --avatar-glow:  rgba(37, 99, 235, 0.22);
+      --shadow-card:  0 1px 2px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.04);
+      --shadow-hover: 0 6px 20px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.06);
+      --hero-card-fill: #ffffff;
+    }
+    html[data-theme="dark"] {
+      --bg:           #000000;
+      --bg-page:      #000000;
+      --card:         #0e0e10;
+      --card-soft:    #161618;
+      --border:       #27272a;
+      --border-strong:#3f3f46;
+      --text:         #fafafa;
+      --text-soft:    #a1a1aa;
+      --text-muted:   #71717a;
+      --text-faint:   #52525b;
+      --accent:       #3b82f6;
+      --accent-soft:  rgba(59, 130, 246, 0.10);
+      --accent-text:  #93c5fd;
+      --primary-btn-bg:    #ffffff;
+      --primary-btn-text:  #000000;
+      --avatar-tint:  brightness(0.95) contrast(1.05);
+      --avatar-glow:  rgba(59, 130, 246, 0.30);
+      --shadow-card:  0 1px 2px rgba(0,0,0,0.3);
+      --shadow-hover: 0 8px 24px rgba(0,0,0,0.5);
+      --hero-card-fill: #0e0e10;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.6;
+      transition:
+        background-color var(--transition-theme),
+        color var(--transition-theme);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .page { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+
+    /* ================================================================
+       NAVBAR (minimal — just theme toggle floating top right)
+       ================================================================ */
+    /* Theme toggle now lives inside the hero (top-right corner) */
+    .hero-toggle-wrap {
+      position: absolute;
+      top: 14px; right: 14px;
+      z-index: 5;
+    }
+    .theme-toggle {
+      background: var(--card);
+      border: 1px solid var(--border);
+      width: 44px; height: 24px;
+      border-radius: 0;
+      display: inline-flex; align-items: center; justify-content: space-between;
+      cursor: pointer;
+      padding: 0 6px;
+      transition: all var(--transition-theme);
+      position: relative;
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
+    .theme-toggle .icon-light, .theme-toggle .icon-dark {
+      font-size: 11px;
+      color: var(--text-muted);
+      z-index: 2;
+      transition: color var(--transition-theme);
+    }
+    .theme-toggle::before {
+      content: '';
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 18px; height: 18px;
+      border-radius: 0;
+      background: var(--text);
+      transition: transform var(--transition-theme), background var(--transition-theme);
+    }
+    html[data-theme="light"] .theme-toggle::before { transform: translateX(0); }
+    html[data-theme="dark"]  .theme-toggle::before { transform: translateX(20px); }
+    /* Icon over the slider should contrast against it; icon NOT over slider stays muted */
+    html[data-theme="light"] .theme-toggle .icon-light { color: white; }      /* sun icon visible on black slider (left) */
+    html[data-theme="dark"]  .theme-toggle .icon-dark  { color: black; }      /* moon icon visible on white slider (right) */
+
+    /* ================================================================
+       CARD primitive
+       ================================================================ */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      padding: 22px;
+      transition: background-color var(--transition-theme), border-color var(--transition-theme);
+    }
+    .card-tight { padding: 18px; }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text);
+    }
+    .card-title .view-all {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-soft);
+      display: inline-flex; align-items: center; gap: 4px;
+      transition: color 200ms;
+    }
+    .card-title .view-all:hover { color: var(--accent); }
+
+    /* ================================================================
+       HERO — horizontal: square photo left, info right
+       ================================================================ */
+    .hero {
+      display: grid;
+      grid-template-columns: 168px 1fr auto;
+      gap: 22px;
+      align-items: center;
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      margin-bottom: 16px;
+      transition: background-color var(--transition-theme), border-color var(--transition-theme);
+      position: relative;
+    }
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; gap: 16px; }
+      .avatar-wrap { margin: 0 auto; }
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 168px; height: 168px;
+    }
+    .avatar-canvas {
+      width: 168px; height: 168px;
+      border-radius: 0;
+      display: block;
+      filter: var(--avatar-tint);
+      transition: filter var(--transition-theme);
+      background: var(--card-soft);
+    }
+    /* Fallback static image while frames load (or if JS fails) */
+    .avatar-fallback {
+      position: absolute; inset: 0;
+      width: 168px; height: 168px;
+      border-radius: 0;
+      object-fit: cover;
+      filter: var(--avatar-tint);
+      transition: filter var(--transition-theme), opacity 250ms;
+      pointer-events: none;
+    }
+    .avatar-wrap.frames-ready .avatar-fallback { opacity: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .avatar-canvas { transition: none; }
+    }
+
+    .hero-info { min-width: 0; }
+    .hero-name {
+      font-size: 26px; font-weight: 800; letter-spacing: -0.02em;
+      margin: 0 0 4px;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .verified-badge {
+      color: var(--accent);
+      font-size: 16px;
+    }
+    .hero-loc {
+      color: var(--text-soft); font-size: 13px;
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-bottom: 6px;
+    }
+    .hero-loc i { font-size: 11px; color: var(--text-muted); }
+    .hero-roles {
+      color: var(--text-soft); font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .hero-roles .sep { color: var(--text-faint); margin: 0 6px; }
+
+    .hero-actions {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 14px;
+      border-radius: 0;
+      font-size: 13px; font-weight: 500;
+      transition: all 200ms;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .btn.primary {
+      background: var(--primary-btn-bg);
+      color: var(--primary-btn-text);
+      border-color: var(--primary-btn-bg);
+    }
+    .btn.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn .chev { font-size: 9px; margin-left: 2px; opacity: 0.7; }
+
+    /* ================================================================
+       ACHIEVEMENT CHIP + DROPDOWN
+       Click-only. Chip body links to #certs; arrow button toggles menu.
+       ================================================================ */
+    .achievement-wrap {
+      position: relative;
+      max-width: 360px;
+    }
+    @media (max-width: 720px) {
+      .achievement-wrap { max-width: none; width: 100%; }
+    }
+
+    .achievement-chip {
+      display: inline-flex; align-items: stretch;
+      border-radius: 0;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+      font-size: 12.5px; font-weight: 600;
+      transition: all 200ms;
+      overflow: hidden;
+    }
+    .achievement-chip:hover { transform: translateY(-1px); }
+
+    /* Chip body — clickable link to #certs section */
+    .ach-chip-body {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 12px;
+      color: inherit;
+      text-decoration: none;
+      flex: 1;
+      min-width: 0;
+    }
+    .ach-chip-body i { color: var(--accent); }
+    .ach-chip-body span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Arrow button — opens dropdown */
+    .ach-chip-arrow {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0 12px;
+      background: transparent;
+      border: 0;
+      border-left: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 11px;
+      font-family: inherit;
+      transition: background 200ms;
+    }
+    .ach-chip-arrow:hover {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+    }
+    .ach-chip-arrow i { transition: transform 250ms; }
+    .achievement-wrap.open .ach-chip-arrow i { transform: rotate(180deg); }
+    .achievement-wrap.open .ach-chip-arrow {
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+    }
+
+    .achievement-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      right: 0;
+      width: 360px;
+      max-width: calc(100vw - 32px);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.08);
+      padding: 6px;
+      max-height: 420px;
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity 220ms, transform 220ms, visibility 220ms;
+      z-index: 40;
+    }
+    .achievement-wrap.open .achievement-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    @media (max-width: 720px) {
+      .achievement-menu { width: 100%; right: 0; left: 0; }
+    }
+
+    .ach-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 12px;
+      border-radius: 0;
+      transition: background-color 150ms;
+      color: var(--text);
+    }
+    .ach-item:hover { background: var(--card-soft); }
+    .ach-item .ach-ico {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 0;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px;
+    }
+    .ach-info { flex: 1; min-width: 0; }
+    .ach-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+      margin: 0 0 2px;
+    }
+    .ach-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+    .ach-meta .org { color: var(--text-soft); }
+    .ach-item .ach-arrow {
+      align-self: center;
+      font-size: 10px;
+      color: var(--text-faint);
+      transition: color 150ms, transform 150ms;
+    }
+    .ach-item:hover .ach-arrow {
+      color: var(--accent);
+      transform: translateX(2px);
+    }
+    .ach-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 8px;
+    }
+    .ach-footer {
+      padding: 8px 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ================================================================
+       MAIN GRID: 2 columns
+       ================================================================ */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 880px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ================================================================
+       ABOUT
+       ================================================================ */
+    .about-text {
+      font-size: 14px;
+      color: var(--text-soft);
+      line-height: 1.75;
+    }
+    .about-text strong { color: var(--text); font-weight: 600; }
+    .about-text + .about-text { margin-top: 12px; }
+
+    /* ================================================================
+       FEATURE CARD (replaces Bryl's "DEVS ONE HUNDRED" black card)
+       This stays personal: BSP Cybersecurity certification feature.
+       ================================================================ */
+    .feature-card {
+      background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+      color: #fafafa;
+      border-radius: 0;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      min-height: 220px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid #27272a;
+      transition: transform 300ms;
+    }
+    .feature-card:hover { transform: translateY(-2px); }
+    .feature-card .fc-mark {
+      width: 38px; height: 38px;
+      border-radius: 0;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .feature-card .fc-title {
+      font-size: 15px; font-weight: 700; letter-spacing: 0.04em;
+      margin-top: 36px;
+    }
+    .feature-card .fc-sub {
+      font-size: 11px; color: rgba(250,250,250,0.5);
+      letter-spacing: 0.18em; text-transform: uppercase; margin-top: 4px;
+    }
+    .feature-card .fc-meta {
+      display: flex; justify-content: space-between; align-items: end; margin-top: 24px;
+    }
+    .feature-card .fc-meta .label {
+      font-size: 10px; color: rgba(250,250,250,0.45);
+      letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .feature-card .fc-meta .value {
+      font-size: 14px; font-weight: 700; letter-spacing: 0.05em;
+    }
+    .feature-card .fc-qr {
+      width: 50px; height: 50px;
+      background:
+        repeating-conic-gradient(rgba(255,255,255,0.7) 0% 25%, transparent 0% 50%) 50% / 8px 8px;
+      border-radius: 0;
+      opacity: 0.6;
+    }
+    .feature-card .fc-corner {
+      font-size: 9px; color: rgba(250,250,250,0.4);
+      letter-spacing: 0.2em; text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    /* PH 100-style banner */
+    .feature-banner {
+      background: linear-gradient(90deg, #5b21b6 0%, #7c3aed 100%);
+      color: white;
+      border-radius: 0;
+      padding: 14px 18px;
+      font-size: 13px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px;
+    }
+    .feature-banner .fb-title { font-weight: 800; letter-spacing: 0.05em; }
+    .feature-banner .fb-sub { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+    .feature-banner .fb-icon { font-size: 22px; opacity: 0.9; }
+
+    /* ================================================================
+       TECH STACK
+       ================================================================ */
+    .stack-group { margin-bottom: 16px; }
+    .stack-group:last-child { margin-bottom: 0; }
+    .stack-label {
+      font-size: 12px; font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+    }
+    .stack-chips { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+    .stack-chips .stack-chip { margin-right: 14px; margin-bottom: 6px; } /* fallback for older renderers */
+    @supports (gap: 1px) {
+      .stack-chips .stack-chip { margin-right: 0; margin-bottom: 0; }
+    }
+    .stack-chip {
+      font-size: 13px;
+      color: var(--text);
+      transition: color 200ms;
+      cursor: default;
+    }
+    .stack-chip:hover { color: var(--accent); }
+
+    /* ================================================================
+       PROJECTS — 2-col grid inside the project card
+       ================================================================ */
+    .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+    @media (max-width: 540px) { .proj-grid { grid-template-columns: 1fr; } }
+    .proj {
+      display: block;
+      transition: opacity 200ms;
+    }
+    .proj:hover { opacity: 1; }
+    .proj-name {
+      font-size: 14px; font-weight: 700; color: var(--text);
+      margin: 0 0 4px;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .proj-name i { font-size: 10px; color: var(--text-muted); transition: color 200ms; }
+    .proj:hover .proj-name { color: var(--accent); }
+    .proj:hover .proj-name i { color: var(--accent); }
+    .proj-desc { font-size: 12.5px; color: var(--text-soft); margin: 0 0 8px; line-height: 1.55; }
+    .proj-url {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text);
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 0;
+      display: inline-block;
+      transition: all 200ms;
+    }
+    .proj:hover .proj-url { color: var(--accent); border-color: var(--accent); }
+
+    /* ================================================================
+       EXPERIENCE TIMELINE (sidebar) — connector line + clickable dots
+       ================================================================ */
+    .exp-list {
+      display: flex; flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 14px 1fr auto;
+      gap: 12px;
+      align-items: start;
+      padding: 12px 0;
+      position: relative;
+    }
+    /* Vertical connector line behind the dots */
+    .exp-item:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 22px;
+      bottom: -2px;
+      width: 2px;
+      background: var(--border);
+      transition: background-color var(--transition-theme);
+      z-index: 0;
+    }
+    /* Dot is now an interactive button */
+    .exp-mark {
+      width: 14px; height: 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 0;
+      margin-top: 4px;
+      transition: all 200ms;
+      flex-shrink: 0;
+      cursor: pointer;
+      background: var(--card);
+      padding: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .exp-mark:hover {
+      border-color: var(--accent);
+      transform: scale(1.15);
+    }
+    /* Filled state for current and clicked items — black in light, white in dark */
+    .exp-item.current .exp-mark,
+    .exp-item.active .exp-mark {
+      background: var(--text);
+      border-color: var(--text);
+    }
+    .exp-info {
+      min-width: 0;
+    }
+    .exp-title {
+      font-size: 13px; font-weight: 600; color: var(--text);
+      line-height: 1.3; margin: 0;
+    }
+    .exp-org {
+      font-size: 12px; color: var(--text-soft);
+      line-height: 1.3; margin-top: 2px;
+    }
+    .exp-year {
+      font-size: 12px; color: var(--text-muted); font-weight: 500;
+      align-self: start;
+      margin-top: 5px;
+    }
+    .exp-hello {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .exp-hello .wave {
+      display: inline-block;
+      animation: wave 2.5s ease-in-out infinite;
+      transform-origin: 70% 70%;
+    }
+    @keyframes wave {
+      0%, 60%, 100% { transform: rotate(0deg); }
+      10% { transform: rotate(14deg); }
+      20% { transform: rotate(-8deg); }
+      30% { transform: rotate(14deg); }
+      40% { transform: rotate(-4deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    /* ================================================================
+       CERTIFICATIONS (in 2-col row with Recommendations)
+       ================================================================ */
+    .row-cert-rec {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 720px) {
+      .row-cert-rec { grid-template-columns: 1fr; }
+    }
+    .cert-list { display: flex; flex-direction: column; gap: 0; }
+    .cert {
+      padding: 12px 4px;
+      border-bottom: 1px solid var(--border);
+      transition: padding-left 200ms;
+      display: block;
+    }
+    .cert:last-child { border-bottom: 0; }
+    .cert:hover { padding-left: 6px; }
+    .cert-title {
+      font-size: 13px; font-weight: 600; color: var(--text);
+      margin: 0 0 2px;
+    }
+    .cert-org { font-size: 12px; color: var(--text-soft); }
+
+    /* ================================================================
+       RECOMMENDATIONS (placeholder dots like Bryl)
+       ================================================================ */
+    .rec-area {
+      min-height: 200px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      gap: 14px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 24px;
+    }
+    .rec-dots {
+      display: flex; gap: 8px;
+    }
+    .rec-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+    .rec-empty-msg {
+      font-size: 12px;
+      max-width: 240px;
+      line-height: 1.6;
+    }
+    .rec-empty-msg a { color: var(--accent); }
+
+    /* Recommendations carousel */
+    .rc { position: relative; }
+    .rc-viewport { position: relative; }
+    .rc-slide { display: none; }
+    .rc-slide.is-active { display: block; animation: rcFade 550ms ease both; }
+    @keyframes rcFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .rc-quote-icon {
+      color: var(--border-strong); font-size: 20px;
+      display: block; margin-bottom: 10px;
+    }
+    .rc-quote {
+      font-size: 14.5px; line-height: 1.75; color: var(--text-soft);
+      margin: 0 0 18px;
+    }
+    .rc-cite { display: flex; align-items: center; gap: 12px; }
+    .rc-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--card-soft); border: 1px solid var(--border);
+      color: var(--text); font-weight: 700; font-size: 13px;
+      flex-shrink: 0; letter-spacing: .02em;
+    }
+    .rc-meta { min-width: 0; }
+    .rc-name { font-size: 13px; font-weight: 700; color: var(--text); }
+    .rc-role { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .rc-controls {
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 18px; padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .rc-btn {
+      width: 30px; height: 30px; padding: 0;
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--text-soft); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; transition: border-color 200ms, color 200ms;
+    }
+    .rc-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .rc-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .rc-dots { display: flex; gap: 7px; margin-left: auto; }
+    .rc-dot {
+      width: 7px; height: 7px; padding: 0; border: 0;
+      border-radius: 50%; background: var(--border-strong);
+      cursor: pointer; transition: background-color 200ms, transform 200ms;
+    }
+    .rc-dot.is-active { background: var(--accent); transform: scale(1.3); }
+    .rc-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      .rc-slide.is-active { animation: none; }
+    }
+
+    /* ================================================================
+       INFO ROW (4-column footer-style block)
+       ================================================================ */
+    .info-row {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr 1.3fr;
+      gap: 16px;
+    }
+    @media (max-width: 880px) {
+      .info-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .info-row { grid-template-columns: 1fr; }
+    }
+    .info-col {
+      padding: 0;
+    }
+    .info-label {
+      font-size: 12px; font-weight: 600;
+      color: var(--text-soft);
+      margin: 0 0 12px;
+    }
+    .info-list { display: flex; flex-direction: column; gap: 8px; }
+    .info-item {
+      font-size: 12.5px;
+      color: var(--text);
+      display: flex; align-items: center; gap: 8px;
+      transition: color 200ms;
+    }
+    .info-item:hover { color: var(--accent); }
+    .info-item i { font-size: 13px; color: var(--text-muted); width: 14px; transition: color 200ms; }
+    .info-item:hover i { color: var(--accent); }
+    .info-item .ext { margin-left: auto; font-size: 10px; color: var(--text-faint); }
+    .info-item-stacked .label-line {
+      font-size: 12px; color: var(--text-soft);
+    }
+    .info-item-stacked .value-line {
+      font-size: 13px; font-weight: 500; color: var(--text); margin-top: 1px;
+    }
+    .info-item-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .info-item-row:last-child { border-bottom: 0; }
+    .info-item-row > i:first-child { font-size: 12px; color: var(--text-muted); width: 14px; }
+    .info-item-row .info-text { flex: 1; min-width: 0; }
+    .info-item-row .chev { font-size: 10px; color: var(--text-faint); }
+
+    /* ================================================================
+       GALLERY — horizontal carousel
+       ================================================================ */
+    .gallery-card { padding: 22px; }
+    .gallery-wrap {
+      position: relative;
+    }
+    .gallery-track {
+      display: flex; gap: 10px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .gallery-track::-webkit-scrollbar { display: none; }
+    .gallery-tile {
+      flex: 0 0 auto;
+      width: 200px;
+      aspect-ratio: 4/3;
+      border-radius: 0;
+      overflow: hidden;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      scroll-snap-align: start;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted);
+      font-size: 22px;
+      transition: border-color 200ms;
+    }
+    .gallery-tile:hover { border-color: var(--accent); }
+    .gallery-tile img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--text);
+      box-shadow: var(--shadow-card);
+      transition: all 200ms;
+      z-index: 2;
+    }
+    .gallery-arrow:hover { color: var(--accent); border-color: var(--accent); }
+    .gallery-arrow.prev { left: -10px; }
+    .gallery-arrow.next { right: -10px; }
+    .gallery-empty-note {
+      font-size: 12px; color: var(--text-muted);
+      text-align: center; margin-top: 14px;
+    }
+
+    /* ================================================================
+       FOOTER copy
+       ================================================================ */
+    .footer-copy {
+      font-size: 12px; color: var(--text-muted);
+      text-align: center; padding: 32px 0 16px;
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+    }
+
+    /* ================================================================
+       ACCESS CARD — ICE.DEV, 3D hover tilt (always dark object)
+       ================================================================ */
+    .acard-scene {
+      perspective: 1100px;
+      width: 100%;
+    }
+    .acard {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1.1;
+      border-radius: 18px;
+      padding: 26px 26px 24px;
+      display: flex;
+      flex-direction: column;
+      color: #e9e9ec;
+      background:
+        radial-gradient(125% 85% at 24% 8%, #2c2c30 0%, #1d1d20 46%, #131315 100%);
+      border: 1px solid #313135;
+      box-shadow:
+        0 22px 45px -20px rgba(0,0,0,.7),
+        0 2px 6px rgba(0,0,0,.4),
+        inset 0 1px 0 rgba(255,255,255,.06);
+      transform-style: preserve-3d;
+      transform: rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg));
+      transition: transform 280ms cubic-bezier(.22,.7,.25,1), box-shadow 280ms ease;
+      will-change: transform;
+      overflow: hidden;
+    }
+    .acard.is-tilting {
+      transition: box-shadow 280ms ease;
+    }
+    .acard:hover {
+      box-shadow:
+        0 30px 60px -22px rgba(0,0,0,.78),
+        0 3px 10px rgba(0,0,0,.45),
+        inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .acard-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .3s ease;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%),
+                  rgba(255,255,255,.10), rgba(255,255,255,0) 60%);
+    }
+    .acard:hover .acard-glare { opacity: 1; }
+    .acard-prompt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 32px; font-weight: 700; line-height: 1;
+      color: #f4f4f5; letter-spacing: -1px;
+      transform: translateZ(26px);
+    }
+    .acard-brand { margin-top: 30px; }
+    .acard-title {
+      font-size: 22px; font-weight: 800; letter-spacing: .055em;
+      color: #fafafa; transform: translateZ(20px);
+    }
+    .acard-sub {
+      margin-top: 7px; font-size: 9.5px; letter-spacing: .3em;
+      color: #76767c;
+    }
+    .acard-member { margin-top: 34px; transform: translateZ(14px); }
+    .acard-label {
+      font-size: 9.5px; letter-spacing: .26em; color: #76767c;
+    }
+    .acard-name {
+      margin-top: 8px; font-size: 21px; font-weight: 800;
+      letter-spacing: .07em; color: #fafafa;
+    }
+    .acard-foot {
+      margin-top: auto; display: flex; align-items: flex-end;
+      justify-content: space-between; gap: 14px;
+    }
+    .acard-role {
+      font-size: 9.5px; letter-spacing: .26em; color: #76767c;
+    }
+    .acard-qr {
+      width: 64px; height: 64px; flex-shrink: 0; display: block;
+      opacity: .82; transform: translateZ(18px);
+      transition: opacity .2s ease;
+      border-radius: 2px;
+    }
+    .acard-qr svg { width: 100%; height: 100%; display: block; }
+    .acard:hover .acard-qr { opacity: 1; }
+    .acard-qr:focus-visible {
+      outline: 2px solid #e9e9ec; outline-offset: 3px;
+    }
+    @media (max-width: 380px) {
+      .acard-title { font-size: 19px; }
+      .acard-name { font-size: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .acard { transition: none; transform: none; }
+      .acard-prompt, .acard-title, .acard-member, .acard-qr { transform: none; }
+      .acard-glare { display: none; }
+    }
+
+    /* Admin login link in the footer (see admin.html) */
+    .admin-link {
+      margin-left: 8px; font-size: 10px;
+      color: var(--text-faint); opacity: 0.55;
+      transition: opacity 200ms, color 200ms;
+    }
+    .admin-link:hover, .admin-link:focus-visible { opacity: 1; color: var(--accent); }
+  </style>
+  <!-- Halftone layout (second theme). Every rule in it is scoped to html[data-layout="halftone"],
+       so the classic layout above is untouched. -->
+  <link rel="stylesheet" href="./css/halftone.css">
+  <!-- Which layout is live. Written by admin.html, read here before first paint. -->
+  <script src="./site-config.js"></script>
+  <!-- Inline pre-paint script: applies saved theme before first render to avoid flash -->
+  <script>
+    (function() {
+      try {
+        const KEY = 'hp-theme';
+        const saved = localStorage.getItem(KEY);
+        const theme = saved || 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        // Stash for later so the avatar fallback img can pick the right frame
+        document.documentElement.dataset.initialTheme = theme;
+      } catch (e) {}
+      try {
+        // Layout: the published choice from site-config.js. ?preview=classic|halftone overrides it
+        // for this page view only (used by the admin page's preview links).
+        const LAYOUTS = ['classic', 'halftone'];
+        let layout = (window.SITE_CONFIG && window.SITE_CONFIG.layout) || 'classic';
+        const preview = new URLSearchParams(location.search).get('preview');
+        if (LAYOUTS.includes(preview)) layout = preview;
+        document.documentElement.setAttribute('data-layout', LAYOUTS.includes(layout) ? layout : 'classic');
+        // Halftone uses a still, grey favicon; classic keeps its own icons (and animated loop).
+        if (layout === 'halftone') {
+          document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(function (l) {
+            l.setAttribute('href', l.getAttribute('href').replace(/favicon(-\d+)?\.(png|ico)$/, 'favicon-grey$1.$2?v=2'));
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ======================================================== -->
+  <!-- HALFTONE LAYOUT ONLY: sidebar + mobile top bar            -->
+  <!-- (.ht-only is hidden while data-layout="classic")          -->
+  <!-- ======================================================== -->
+  <nav class="ht-only ht-side" id="ht-side" aria-label="Site">
+    <div class="ht-side-head">
+      <a href="#top" class="ht-brand">Haison Padolina</a>
+      <!-- Phones and tablets: the sidebar opens as a full-screen menu (js/halftone.js) -->
+      <button type="button" class="ht-menu-close" id="ht-menu-close" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+
+    <div class="ht-nav">
+      <a href="https://github.com/haisonpadolina-prog" target="_blank" rel="noopener"><i class="fab fa-github"></i>GitHub</a>
+      <a href="https://www.linkedin.com/in/haison-padolina-11869a431/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i>LinkedIn</a>
+      <a href="https://www.facebook.com/share/1DHbVJ5stJ/" target="_blank" rel="noopener"><i class="fab fa-facebook"></i>Facebook</a>
+      <a href="https://www.instagram.com/ic3.sn/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i>Instagram</a>
+    </div>
+
+    <div class="ht-nav ht-nav-sections" id="ht-sections">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#tech">Stack</a>
+      <a href="#github">GitHub</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="ht-side-foot">
+      <div class="ht-keys">
+        <div>Toggle theme <kbd>D</kbd></div>
+        <div>Back to top <kbd>T</kbd></div>
+        <div><button type="button" class="ht-tour-start" id="ht-tour-start">Take the tour</button> <kbd>G</kbd></div>
+        <div><button type="button" class="ht-tt-open" id="ht-tt-open">Typing test</button> <kbd id="ht-tt-mod">Alt</kbd><span class="ht-kplus" aria-hidden="true">+</span><kbd>J</kbd></div>
+        <div><span>Portfolio shortcuts</span></div>
+      </div>
+      <!-- "Viewing now" is simulated in js/halftone.js (no backend counts visitors) -->
+      <div class="ht-viewers" hidden>
+        <span class="ht-viewer-faces" aria-hidden="true">
+          <i class="fas fa-user-astronaut"></i><i class="fas fa-user-tie"></i><i class="fas fa-user-graduate"></i><b class="ht-viewer-more" id="ht-viewer-more">+3</b>
+        </span>
+        <span class="ht-viewer-line"><b id="ht-viewer-count">6</b> people viewing now</span>
+      </div>
+      <div class="ht-mode" role="group" aria-label="Color mode">
+        <button type="button" data-ht-mode="system" aria-label="Match system" title="Match system"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></button>
+        <button type="button" data-ht-mode="light" aria-label="Light" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+        <button type="button" data-ht-mode="dark" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/></svg></button>
+      </div>
+      <p class="ht-reach">For work, collabs &amp; everything else, reach me at</p>
+      <a class="ht-mail" href="mailto:haisonpadolina@gmail.com"><i class="far fa-envelope"></i>haisonpadolina@gmail.com</a>
+    </div>
+  </nav>
+
+  <header class="ht-only ht-top">
+    <a href="#top" class="ht-brand">Haison Padolina</a>
+    <button type="button" class="ht-menu-btn" id="ht-menu-btn" aria-label="Open menu" aria-controls="ht-side" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+
+  <div class="page">
+
+    <!-- ======================================================== -->
+    <!-- HERO                                                     -->
+    <!-- ======================================================== -->
+    <section class="hero">
+      <!-- Theme toggle pinned to hero top-right corner -->
+      <div class="hero-toggle-wrap">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" type="button">
+          <i class="fas fa-sun icon-light"></i>
+          <i class="fas fa-moon icon-dark"></i>
+        </button>
+      </div>
+
+      <!-- Full, uncropped original portrait. No sprite or cursor tracking. -->
+      <div class="ht-only ht-portrait" id="ht-portrait">
+        <img class="ht-portrait-photo" src="./images/portrait-original-transparent.webp?v=7" alt="Haison Padolina, grayscale portrait" width="1123" height="1400" decoding="async" fetchpriority="high">
+      </div>
+
+      <div class="avatar-wrap" id="avatar-wrap">
+        <!-- Fallback img is set by inline script below to match theme; avoids flash of wrong frame -->
+        <img alt="Haison Padolina" class="avatar-fallback" id="avatar-fallback">
+        <canvas class="avatar-canvas" id="avatar-canvas" width="400" height="400" aria-label="Haison Padolina"></canvas>
+        <script>
+          (function() {
+            const t = document.documentElement.dataset.initialTheme || 'dark';
+            const idx = t === 'dark' ? 91 : 0;
+            const num = String(idx).padStart(2, '0');
+            document.getElementById('avatar-fallback').src = '/images/avatar-frames/frame-' + num + '.webp';
+          })();
+        </script>
+      </div>
+
+      <div class="hero-info">
+        <h1 class="hero-name">Haison Padolina</h1>
+        <div class="hero-roles">ICE · Full-Stack Web Developer</div>
+        <p class="ht-tagline">Good looks, better algorithms.</p>
+        <div class="hero-loc">
+          <i class="fas fa-location-dot"></i>
+          Nagcarlan, Laguna, Philippines
+        </div>
+        <div class="hero-roles">
+          Full-Stack Web Developer · IT Student · Web & Mobile Development
+        </div>
+
+        <!-- Halftone layout only: short bio + text links (the buttons below are classic-only) -->
+        <div class="ht-only ht-bio">
+          <p>I'm an <span class="ht-chip"><i class="fas fa-shield-halved" aria-hidden="true"></i>Full-Stack Web Developer</span> and IT student who enjoys turning ideas into <span class="ht-chip"><i class="fas fa-code" aria-hidden="true"></i>functional applications</span>. I'm passionate about <span class="ht-chip"><i class="fas fa-laptop-code" aria-hidden="true"></i>web development</span>, thoughtful interfaces, and solving real-world problems through code.</p>
+          <p>I'm constantly learning, exploring modern technologies, and building <span class="ht-chip"><i class="fas fa-layer-group" aria-hidden="true"></i>digital solutions</span> that are useful, efficient, and user-centered. My interests include UI/UX design, software engineering, and creative problem-solving.</p>
+          <p>Good looks, better algorithms.
+            <span class="ht-ai" role="img" aria-label="ChatGPT, Claude and Gemini"><span class="ht-ai-logo" title="ChatGPT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span><span class="ht-ai-logo" title="Claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span><span class="ht-ai-logo" title="Gemini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span></span>
+            AI-assisted development.</p>
+        </div>
+        <div class="ht-only ht-socials">
+          <a href="https://github.com/haisonpadolina-prog" target="_blank" rel="noopener">github <span aria-hidden="true">&#8599;</span></a>
+          <a href="https://www.linkedin.com/in/haison-padolina-11869a431/" target="_blank" rel="noopener">linkedin <span aria-hidden="true">&#8599;</span></a>
+          <a href="mailto:haisonpadolina@gmail.com">email <span aria-hidden="true">&#8599;</span></a>
+        </div>
+
+        <div class="hero-actions">
+          <a href="mailto:haisonpadolina@gmail.com" class="btn primary">
+            <i class="fas fa-envelope"></i>Send Email
+            <i class="fas fa-chevron-right chev"></i>
+          </a>
+          <a href="https://github.com/haisonpadolina-prog" target="_blank" rel="noopener" class="btn">
+            <i class="fab fa-github"></i>GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Halftone layout only: highlights strip under the hero -->
+    <section class="ht-only ht-stats" aria-label="Highlights">
+      <div class="ht-badges">
+        <div class="ht-badge"><i class="fas fa-graduation-cap" aria-hidden="true"></i><div><b>Laguna State Polytechnic University</b><span>BS Information Technology</span></div></div>
+        <div class="ht-badge"><i class="fas fa-code" aria-hidden="true"></i><div><b>Full-Stack Development</b><span>Web &amp; Mobile Development</span></div></div>
+        <div class="ht-badge"><i class="fas fa-mug-hot" aria-hidden="true"></i><div><b>Barista &amp; Store Manager</b><span>Family-Owned Business</span></div></div>
+      </div>
+      <div class="ht-figures">
+        <div class="ht-figure"><b>4</b><span>Featured projects</span></div>
+        <div class="ht-figure"><b>20+</b><span>Technologies &amp; tools</span></div>
+        <div class="ht-figure"><b>2028</b><span>Expected graduation</span></div>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- MAIN 2-COLUMN GRID                                       -->
+    <!-- ======================================================== -->
+    <div class="main-grid">
+
+      <!-- ============== LEFT COLUMN ============== -->
+      <div class="stack">
+
+        <!-- About -->
+        <section class="card" id="about">
+          <h2 class="card-title">About Me</h2>
+          <p class="about-text">My interest in programming started with curiosity about how websites, applications, and digital systems work behind the scenes. What began as a desire to understand technology gradually became a passion for building things of my own. I enjoy turning ideas into functional applications, solving problems through code, and continuously learning new technologies.</p>
+          <p class="about-text">A naturally curious and forward-thinking individual with a creative mindset, an adaptable approach to challenges, and a genuine passion for technology. I am committed to continuous learning, refining my skills, and embracing opportunities for growth and innovation.</p>
+          <p class="about-text">I aim to become a skilled and well-rounded full-stack developer, gain expertise in modern technologies, and build scalable, secure, and meaningful software solutions. I hope to contribute to innovative projects while continuously improving my technical and problem-solving skills.</p>
+          <p class="about-text">Outside technology, I enjoy playing acoustic and electric guitar, cooking, exploring new places, discovering good food, watching movies, playing basketball, and spending time in cozy cafés over a good cup of coffee.</p>
+        </section>
+
+        <!-- Tech Stack -->
+        <section class="card" id="tech">
+          <h2 class="card-title">Technical Stack</h2>
+          <div class="stack-group"><div class="stack-label">Frontend</div><div class="stack-chips"><span class="stack-chip">HTML</span><span class="stack-chip">CSS</span><span class="stack-chip">JavaScript</span><span class="stack-chip">React</span><span class="stack-chip">Tailwind CSS</span><span class="stack-chip">Bootstrap</span></div></div>
+          <div class="stack-group"><div class="stack-label">Backend</div><div class="stack-chips"><span class="stack-chip">PHP</span><span class="stack-chip">Laravel</span><span class="stack-chip">Node.js</span><span class="stack-chip">Express.js</span><span class="stack-chip">Python</span></div></div>
+          <div class="stack-group"><div class="stack-label">Database &amp; APIs</div><div class="stack-chips"><span class="stack-chip">MySQL</span><span class="stack-chip">PostgreSQL</span><span class="stack-chip">Supabase</span><span class="stack-chip">REST API</span></div></div>
+          <div class="stack-group"><div class="stack-label">Programming Languages</div><div class="stack-chips"><span class="stack-chip">TypeScript</span><span class="stack-chip">Java</span><span class="stack-chip">C++</span></div></div>
+          <div class="stack-group"><div class="stack-label">Tools &amp; Design</div><div class="stack-chips"><span class="stack-chip">Git</span><span class="stack-chip">GitHub</span><span class="stack-chip">Figma</span><span class="stack-chip">VS Code</span></div></div>
+          <p class="about-text" style="margin-top:14px">Self-assessed proficiency: Intermediate · Always learning and improving.</p>
+        </section>
+
+        <!-- Recent Projects -->
+        <section class="card" id="projects">
+          <h2 class="card-title">Selected Projects <a href="https://github.com/haisonpadolina-prog" target="_blank" rel="noopener" class="view-all">GitHub Profile <i class="fas fa-arrow-up-right-from-square"></i></a></h2>
+          <div class="proj-grid">
+            <a class="proj" href="https://github.com/haisonpadolina-prog" target="_blank" rel="noopener" data-icon="fa-briefcase" data-tags="Employment|Job portal" data-image="peso-jobportal.png"><img class="proj-thumb" src="./images/projects/peso-jobportal.png" alt="P.E.S.O JobPortal project preview"><div class="proj-name">P.E.S.O JobPortal <i class="fas fa-arrow-up-right-from-square"></i></div><p class="proj-desc">Employment portal concept for connecting job seekers with local opportunities in Sta. Cruz, Laguna.</p><span class="proj-url">P.E.S.O · Sta. Cruz, Laguna</span></a>
+            <a class="proj" href="https://github.com/haisonpadolina-prog" target="_blank" rel="noopener" data-icon="fa-mug-hot" data-tags="Cafe|Website" data-image="daily-drip-cafe.png"><img class="proj-thumb" src="./images/projects/daily-drip-cafe.png" alt="Daily Drip Cafe project preview"><div class="proj-name">Daily Drip Cafe <i class="fas fa-arrow-up-right-from-square"></i></div><p class="proj-desc">A cafe website concept showcasing coffee offerings, brand identity, and a responsive browsing experience.</p><span class="proj-url">Cafe website concept</span></a>
+            <a class="proj" href="https://github.com/haisonpadolina-prog" target="_blank" rel="noopener" data-icon="fa-heart" data-tags="Relationship app|Web app" data-image="couplesynch.png"><img class="proj-thumb" src="./images/projects/couplesynch.png" alt="CoupleSynch project preview"><div class="proj-name">CoupleSynch <i class="fas fa-arrow-up-right-from-square"></i></div><p class="proj-desc">A relationship-focused digital experience designed around shared goals, connection, and synchronization.</p><span class="proj-url">CoupleSynch</span></a>
+            <a class="proj" href="https://github.com/haisonpadolina-prog" target="_blank" rel="noopener" data-icon="fa-store" data-tags="E-commerce|Marketplace" data-image="sari-ecommerce.png"><img class="proj-thumb" src="./images/projects/sari-ecommerce.png" alt="SARI E-commerce project preview"><div class="proj-name">SARI E-commerce <i class="fas fa-arrow-up-right-from-square"></i></div><p class="proj-desc">A multi-role e-commerce marketplace concept with buyer, seller, administration, and logistics workflows.</p><span class="proj-url">SARI Marketplace</span></a>
+          </div>
+        </section>
+
+      </div>
+      <!-- ============== END LEFT COLUMN ============== -->
+
+      <!-- ============== RIGHT COLUMN (sidebar) ============== -->
+      <div class="stack">
+        <!-- Access card (ICE.DEV) - 3D hover tilt -->
+        <div class="acard-scene" id="acard-scene">
+          <div class="acard" id="acard">
+            <div class="acard-glare" aria-hidden="true"></div>
+            <div class="acard-prompt" aria-hidden="true">&gt;_</div>
+            <div class="acard-brand">
+              <div class="acard-title">ICE.DEV</div>
+              <div class="acard-sub">ACCESS CARD</div>
+            </div>
+            <div class="acard-member">
+              <div class="acard-label">FULL-STACK DEVELOPER</div>
+              <div class="acard-name">ICE</div>
+            </div>
+            <div class="acard-foot">
+              <span class="acard-role">DEVELOPER</span>
+              <a class="acard-qr" href="https://github.com/haisonpadolina-prog"
+                 aria-label="Open portfolio website (QR code)">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" shape-rendering="crispEdges"><path stroke="#e9e9ec" d="M1 1.5h7m1 0h1m2 0h1m1 0h2m1 0h1m3 0h1m1 0h1m1 0h2m2 0h1m1 0h7M1 2.5h1m5 0h1m2 0h1m1 0h6m1 0h1m2 0h1m3 0h3m2 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m2 0h1m5 0h1m4 0h3m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m5 0h3m1 0h5m1 0h1m1 0h2m4 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h1m2 0h3m1 0h1m1 0h1m4 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m3 0h1m1 0h2m1 0h6m2 0h4m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 8.5h1m2 0h2m5 0h3m2 0h1m1 0h1M2 9.5h7m1 0h1m4 0h3m2 0h1m2 0h2m7 0h2m3 0h1M1 10.5h1m3 0h1m2 0h3m4 0h2m2 0h1m1 0h1m2 0h1m1 0h1m5 0h1m1 0h1M1 11.5h2m4 0h1m2 0h2m2 0h1m1 0h1m6 0h1m1 0h5m1 0h7M1 12.5h3m2 0h1m1 0h1m6 0h1m3 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h3m2 0h2M4 13.5h4m2 0h3m2 0h2m2 0h1m4 0h4m2 0h2m1 0h1m1 0h1M1 14.5h1m2 0h3m2 0h1m2 0h1m1 0h1m1 0h2m3 0h1m2 0h1m4 0h2m1 0h1m1 0h2M2 15.5h3m1 0h2m1 0h1m3 0h1m5 0h1m3 0h1m1 0h5m2 0h1m1 0h1m1 0h2M1 16.5h2m3 0h1m1 0h1m2 0h3m4 0h1m5 0h1m2 0h2m1 0h3m3 0h2M1 17.5h3m3 0h1m2 0h4m3 0h2m1 0h4m1 0h3m3 0h3m1 0h1m1 0h1M1 18.5h2m3 0h1m4 0h3m2 0h2m1 0h1m1 0h1m4 0h1m3 0h1m1 0h1m2 0h1M2 19.5h3m1 0h5m1 0h1m2 0h1m2 0h4m1 0h3m1 0h2m1 0h1m3 0h4M5 20.5h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2m2 0h1m1 0h1m2 0h2m2 0h2m3 0h2M1 21.5h1m1 0h5m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h5m2 0h8M3 22.5h4m1 0h1m1 0h3m3 0h3m2 0h4m1 0h1m3 0h1m1 0h1m2 0h2M4 23.5h2m1 0h3m2 0h1m2 0h2m8 0h4m1 0h1m4 0h3M2 24.5h1m2 0h1m2 0h1m4 0h2m2 0h4m1 0h1m2 0h2m4 0h2m1 0h1m1 0h1M2 25.5h2m3 0h1m1 0h2m7 0h1m5 0h2m1 0h1m2 0h2m1 0h4M1 26.5h2m1 0h2m2 0h1m3 0h1m1 0h2m4 0h2m2 0h1m4 0h1m2 0h1M1 27.5h1m2 0h9m1 0h1m1 0h2m3 0h3m1 0h1m1 0h3m1 0h1m1 0h2m1 0h2M1 28.5h1m4 0h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h2m3 0h2m1 0h1m1 0h1M1 29.5h1m1 0h2m1 0h2m3 0h5m2 0h1m4 0h1m2 0h2m1 0h8M9 30.5h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h3m1 0h1m1 0h2m3 0h1M1 31.5h7m1 0h1m1 0h1m2 0h2m3 0h2m1 0h1m2 0h1m3 0h1m1 0h1m1 0h2m1 0h2M1 32.5h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m3 0h1m1 0h1m3 0h1m2 0h1M1 33.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h8m1 0h1m1 0h1M1 34.5h1m1 0h3m1 0h1m1 0h1m3 0h6m2 0h3m1 0h5m1 0h1m1 0h4M1 35.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h1m3 0h1m3 0h1m1 0h1m4 0h1M1 36.5h1m5 0h1m1 0h1m1 0h1m1 0h4m1 0h5m2 0h1m3 0h1m2 0h2m3 0h1M1 37.5h7m2 0h3m1 0h1m1 0h1m3 0h1m2 0h1m1 0h4m1 0h4m1 0h3"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <script>
+          (function() {
+            var scene = document.getElementById('acard-scene');
+            var card  = document.getElementById('acard');
+            if (!scene || !card) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var MAX = 9, rafId = null, tx = 0, ty = 0;
+            function apply() {
+              rafId = null;
+              card.style.setProperty('--rx', tx.toFixed(2) + 'deg');
+              card.style.setProperty('--ry', ty.toFixed(2) + 'deg');
+            }
+            function onMove(e) {
+              var r = card.getBoundingClientRect();
+              var px = (e.clientX - r.left) / r.width;
+              var py = (e.clientY - r.top) / r.height;
+              tx = (px - 0.5) * (MAX * 2);
+              ty = (0.5 - py) * (MAX * 2);
+              card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+              card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+              if (!rafId) rafId = requestAnimationFrame(apply);
+            }
+            scene.addEventListener('pointerenter', function() { card.classList.add('is-tilting'); });
+            scene.addEventListener('pointermove', onMove);
+            scene.addEventListener('pointerleave', function() {
+              card.classList.remove('is-tilting');
+              if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+              card.style.setProperty('--rx', '0deg');
+              card.style.setProperty('--ry', '0deg');
+            });
+          })();
+        </script>
+
+        <!-- Experience timeline -->
+        <section class="card" id="experience"><h2 class="card-title">Experience &amp; Education</h2><div class="exp-list">
+          <div class="exp-item current"><button type="button" class="exp-mark" aria-label="Highlight"></button><div class="exp-info"><div class="exp-title">Barista &amp; Store Manager</div><div class="exp-org">Family-Owned Business</div><p class="about-text">Managed daily store operations, prepared and served beverages, handled customer inquiries and transactions, and maintained service quality. Developed leadership, customer relations, time management, and business operations skills.</p></div><div class="exp-year">Experience</div></div>
+          <div class="exp-item"><button type="button" class="exp-mark" aria-label="Highlight"></button><div class="exp-info"><div class="exp-title">Bachelor of Science in Information Technology</div><div class="exp-org">Laguna State Polytechnic University · Main Campus</div><div class="exp-org">Major in Web and Mobile Development</div></div><div class="exp-year">3rd Year · 2028</div></div>
+          <div class="exp-item"><button type="button" class="exp-mark" aria-label="Highlight"></button><div class="exp-info"><div class="exp-title">Full-Stack Web Development</div><div class="exp-org">Academic and personal project experience</div></div><div class="exp-year">Ongoing</div></div>
+        </div></section>
+
+      </div>
+      <!-- ============== END RIGHT COLUMN ============== -->
+
+    </div>
+
+    <!-- ======================================================== -->
+
+    <!-- ======================================================== -->
+    <!-- GITHUB (halftone layout only; filled live by js/halftone.js) -->
+    <!-- ======================================================== -->
+    <section class="card ht-only" id="github">
+      <h2 class="card-title">
+        GitHub
+        <a href="https://github.com/haisonpadolina-prog" target="_blank" rel="noopener" class="view-all">@haisonpadolina-prog</a>
+      </h2>
+      <div class="ht-gh-graph" id="ht-gh-graph" hidden></div>
+      <p class="ht-gh-total" id="ht-gh-total" hidden></p>
+      <!-- Static fallback; replaced with the latest public repos when the GitHub API answers -->
+      <div class="ht-gh-repos" id="ht-gh-repos"><p class="about-text">GitHub repositories will appear here when your public profile is available.</p></div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- INFO ROW (3 columns: Social Links, Open To, Get in Touch)  -->
+    <!-- ======================================================== -->
+    <section class="card" id="contact" style="margin-top:16px">
+      <h2 class="card-title ht-only">Contact</h2>
+      <div class="info-row">
+
+        <div class="info-col">
+          <p class="info-label">Social Links</p>
+          <div class="info-list">
+            <a class="info-item" href="https://github.com/haisonpadolina-prog" target="_blank" rel="noopener">
+              <i class="fab fa-github"></i><span>GitHub</span>
+            </a>
+            <a class="info-item" href="https://www.facebook.com/share/1DHbVJ5stJ/" target="_blank" rel="noopener">
+              <i class="fab fa-facebook"></i><span>Facebook</span>
+            </a>
+            <a class="info-item" href="https://www.linkedin.com/in/haison-padolina-11869a431/" target="_blank" rel="noopener">
+              <i class="fab fa-linkedin"></i><span>LinkedIn</span>
+            </a>
+            <a class="info-item" href="https://www.instagram.com/ic3.sn/" target="_blank" rel="noopener">
+              <i class="fab fa-instagram"></i><span>Instagram</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="info-col">
+          <p class="info-label">Open To</p>
+          <div class="info-list">
+            <div class="info-item-stacked">
+              <div class="value-line">Full-time / Part-time / Remote</div>
+              <div class="label-line">Web development, IT operations, full-stack roles. Comfortable with US, AU, EU time zones.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-col">
+          <p class="info-label">Get in Touch</p>
+          <div class="info-list" style="gap:0">
+            <a class="info-item-row" href="mailto:haisonpadolina@gmail.com">
+              <i class="fas fa-envelope"></i>
+              <div class="info-text">
+                <div class="label-line">Email</div>
+                <div class="value-line">haisonpadolina@gmail.com</div>
+              </div>
+              <i class="fas fa-chevron-right chev"></i>
+            </a>
+            <a class="info-item-row" href="tel:+639125686925">
+              <i class="fas fa-phone"></i>
+              <div class="info-text">
+                <div class="label-line">Phone / Viber</div>
+                <div class="value-line">+63 912 568 6925</div>
+              </div>
+              <i class="fas fa-chevron-right chev"></i>
+            </a>
+            <a class="info-item-row" href="https://github.com/haisonpadolina-prog" target="_blank" rel="noopener">
+              <i class="fab fa-github"></i>
+              <div class="info-text">
+                <div class="label-line">Code</div>
+                <div class="value-line">github.com/haisonpadolina-prog</div>
+              </div>
+              <i class="fas fa-chevron-right chev"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <p class="footer-copy">© 2026 Haison Padolina. Built with curiosity in Nagcarlan, Laguna, Philippines.</p>
+
+  </div>
+
+  <script>
+    // === Theme toggle (persisted, OS-pref aware) ===
+    // Dispatches a 'themechange' CustomEvent {detail: {theme, previous}} so other
+    // scripts (like the avatar animator) can react.
+    (function() {
+      const html = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+      const KEY = 'hp-theme';
+
+      function setTheme(next, persist=true) {
+        const prev = html.getAttribute('data-theme');
+        if (prev === next) return;
+        html.setAttribute('data-theme', next);
+        if (persist) localStorage.setItem(KEY, next);
+        window.dispatchEvent(new CustomEvent('themechange', { detail: { theme: next, previous: prev } }));
+      }
+
+      const saved = localStorage.getItem(KEY);
+      if (saved) {
+        setTheme(saved, false);
+      } else {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        setTheme(prefersDark ? 'dark' : 'light', false);
+      }
+      toggle.addEventListener('click', () => {
+        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        setTheme(next);
+      });
+    })();
+
+    // === Avatar frame animation ===
+    // Plays through 40 WebP frames forward (light->dark) or reverse (dark->light)
+    // when the theme changes. Frames are preloaded in the background after page load
+    // so the first toggle is instant.
+    (function() {
+      const FRAME_COUNT = 92;
+      const FRAME_DURATION = 42;  // ms per frame -> ~24fps, ~3.9 second total transition
+      const FRAME_PATH = '/images/avatar-frames/frame-';
+
+      const wrap = document.getElementById('avatar-wrap');
+      const canvas = document.getElementById('avatar-canvas');
+      const fallback = document.getElementById('avatar-fallback');
+      if (!wrap || !canvas) return;
+      // Halftone layout hides this avatar (it has its own portrait), so skip the 92-frame preload
+      if (document.documentElement.getAttribute('data-layout') === 'halftone') return;
+
+      const ctx = canvas.getContext('2d');
+      const frames = new Array(FRAME_COUNT);
+      let loadedCount = 0;
+      let ready = false;
+      let currentIdx = 0;        // which frame is currently displayed
+      let animTimer = null;       // active animation timer
+
+      // Determine initial frame index based on theme:
+      //   light theme -> frame 0 (no glasses, no transition started)
+      //   dark theme  -> last frame (glasses fully on)
+      function targetIndexForTheme(theme) {
+        return theme === 'dark' ? FRAME_COUNT - 1 : 0;
+      }
+
+      function drawFrame(idx) {
+        const img = frames[idx];
+        if (!img || !img.complete) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        currentIdx = idx;
+      }
+
+      function preloadAll() {
+        for (let i = 0; i < FRAME_COUNT; i++) {
+          const img = new Image();
+          img.decoding = 'async';
+          img.onload = () => {
+            loadedCount++;
+            if (loadedCount === FRAME_COUNT) {
+              ready = true;
+              // Snap to the correct rest frame based on current theme
+              const theme = document.documentElement.getAttribute('data-theme');
+              drawFrame(targetIndexForTheme(theme));
+              wrap.classList.add('frames-ready');
+            }
+          };
+          img.onerror = () => {
+            // Frame failed to load - count it so we don't stall, but log silently
+            loadedCount++;
+            if (loadedCount === FRAME_COUNT && !ready) {
+              ready = true;
+              wrap.classList.add('frames-ready');
+            }
+          };
+          img.src = `${FRAME_PATH}${String(i).padStart(2, '0')}.webp`;
+          frames[i] = img;
+        }
+      }
+
+      function animateTo(targetIdx) {
+        if (!ready) return;
+        if (animTimer) {
+          clearInterval(animTimer);
+          animTimer = null;
+        }
+        const direction = targetIdx > currentIdx ? 1 : -1;
+        if (direction === 0 || currentIdx === targetIdx) {
+          drawFrame(targetIdx);
+          return;
+        }
+        animTimer = setInterval(() => {
+          const next = currentIdx + direction;
+          drawFrame(next);
+          if (next === targetIdx) {
+            clearInterval(animTimer);
+            animTimer = null;
+          }
+        }, FRAME_DURATION);
+      }
+
+      // React to theme changes
+      window.addEventListener('themechange', (e) => {
+        animateTo(targetIndexForTheme(e.detail.theme));
+      });
+
+      // Honor reduced-motion: skip animation, just snap to target frame
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) {
+        // Override animateTo to instant snap
+        window.addEventListener('themechange', (e) => {
+          if (ready) drawFrame(targetIndexForTheme(e.detail.theme));
+        });
+      }
+
+      // Kick off preloading after the page is ready (don't block initial paint)
+      if (document.readyState === 'complete') {
+        preloadAll();
+      } else {
+        window.addEventListener('load', preloadAll, { once: true });
+      }
+    })();
+
+    // === Animated favicon: frame-by-frame loop reusing the avatar frames ===
+    // Draws each sampled frame to a 64px canvas, caches PNG data URLs, then
+    // ping-pongs a dedicated <link rel="icon"> so the browser tab icon loops.
+    (function() {
+      if (document.documentElement.getAttribute('data-layout') === 'halftone') return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var ref = document.querySelector('link[rel="icon"][sizes="32x32"]')
+             || document.querySelector('link[rel="icon"]');
+      if (!ref || !ref.getAttribute('href')) return;
+      var base = ref.getAttribute('href').replace(/favicon[^/]*$/, 'avatar-frames/frame-');
+      if (base.indexOf('avatar-frames/frame-') === -1) return;
+
+      var SIZE = 64, TOTAL = 92, STEP = 2, INTERVAL = 60;
+      var canvas = document.createElement('canvas');
+      canvas.width = canvas.height = SIZE;
+      var ctx = canvas.getContext && canvas.getContext('2d');
+      if (!ctx) return;
+
+      var order = [];
+      for (var i = 0; i < TOTAL; i += STEP) order.push(i);
+      var urls = new Array(order.length);
+      var done = 0, started = false;
+
+      var link = document.createElement('link');
+      link.rel = 'icon';
+      link.type = 'image/png';
+
+      function start() {
+        if (started) return;
+        started = true;
+        var frames = urls.filter(function(u) { return !!u; });
+        if (!frames.length) return;
+        document.querySelectorAll('link[rel="icon"]').forEach(function(l) {
+          if (l.parentNode) l.parentNode.removeChild(l);
+        });
+        document.head.appendChild(link);
+        var pos = 0, dir = 1, timer = null;
+        function tick() {
+          link.href = frames[pos];
+          pos += dir;
+          if (pos >= frames.length - 1) { pos = frames.length - 1; dir = -1; }
+          else if (pos <= 0) { pos = 0; dir = 1; }
+        }
+        function play()  { if (!timer) { tick(); timer = setInterval(tick, INTERVAL); } }
+        function pause() { if (timer) { clearInterval(timer); timer = null; } }
+        play();
+        document.addEventListener('visibilitychange', function() {
+          if (document.hidden) pause(); else play();
+        });
+      }
+
+      function preload() {
+        order.forEach(function(frameNo, k) {
+          var img = new Image();
+          img.decoding = 'async';
+          img.onload = function() {
+            try {
+              ctx.clearRect(0, 0, SIZE, SIZE);
+              ctx.drawImage(img, 0, 0, SIZE, SIZE);
+              urls[k] = canvas.toDataURL('image/png');
+            } catch (e) { urls[k] = null; }
+            if (++done === order.length) start();
+          };
+          img.onerror = function() {
+            urls[k] = null;
+            if (++done === order.length) start();
+          };
+          img.src = base + String(frameNo).padStart(2, '0') + '.webp';
+        });
+      }
+
+      if (document.readyState === 'complete') preload();
+      else window.addEventListener('load', preload, { once: true });
+    })();
+
+    // === Achievement dropdown ===
+    // Click only — and only the arrow button opens it.
+    // Chip body navigates to #certs as a normal link.
+    (function() {
+      const wrap = document.getElementById('ach-wrap');
+      const arrow = document.getElementById('ach-chip-arrow');
+      const menu = document.getElementById('ach-menu');
+      if (!wrap || !arrow || !menu) return;
+
+      const open  = () => { wrap.classList.add('open');    arrow.setAttribute('aria-expanded', 'true');  };
+      const close = () => { wrap.classList.remove('open'); arrow.setAttribute('aria-expanded', 'false'); };
+      const toggle = () => wrap.classList.contains('open') ? close() : open();
+
+      arrow.addEventListener('click', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        toggle();
+      });
+
+      // Click outside to close
+      document.addEventListener('click', (e) => {
+        if (!wrap.contains(e.target)) close();
+      });
+
+      // Esc to close
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') close();
+      });
+
+      // Close after picking an item (so menu doesn't linger after navigation)
+      menu.querySelectorAll('.ach-item').forEach(a => {
+        a.addEventListener('click', () => setTimeout(close, 100));
+      });
+    })();
+
+    // === Experience timeline dots ===
+    // Click a dot to move the highlight there (single-select).
+    // Clicking the already-highlighted item un-highlights it and reverts to "current" default.
+    (function() {
+      const items = Array.from(document.querySelectorAll('.exp-item'));
+      items.forEach(item => {
+        const dot = item.querySelector('.exp-mark');
+        if (!dot) return;
+        dot.addEventListener('click', () => {
+          const wasActive = item.classList.contains('active');
+          // Clear all active states first
+          items.forEach(i => i.classList.remove('active'));
+          // If this one wasn't active before, activate it (toggles off if already active)
+          if (!wasActive) item.classList.add('active');
+        });
+      });
+    })();
+  </script>
+
+  <!-- Halftone layout behaviour (does nothing while data-layout="classic") -->
+  <script src="./js/halftone.js"></script>
+
+</body>
+</html>
