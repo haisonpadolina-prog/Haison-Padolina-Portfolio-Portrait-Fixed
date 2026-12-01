@@ -236,51 +236,7 @@
     });
   })();
 
-  // === Sidebar "N people viewing now" ===
-  // Simulated: there is no backend counting visitors. The number drifts at random
-  // between MIN and MAX every few seconds, and now and then a face swaps.
-  (function () {
-    var countEl = document.getElementById('ht-viewer-count');
-    var moreEl = document.getElementById('ht-viewer-more');
-    if (!countEl) return;
-    var MIN = 3, MAX = 58;
-    var FACES = ['fa-user-astronaut', 'fa-user-tie', 'fa-user-graduate', 'fa-user-ninja',
-                 'fa-user-secret', 'fa-user-doctor', 'fa-user'];
-    var faces = Array.prototype.slice.call(document.querySelectorAll('.ht-viewer-faces i'));
-    var n = MIN + Math.floor(Math.random() * (MAX - MIN + 1));
-
-    function render(animate) {
-      countEl.textContent = String(n);
-      if (moreEl) {
-        moreEl.hidden = n <= faces.length;
-        moreEl.textContent = '+' + Math.max(0, n - faces.length);
-      }
-      if (animate) {
-        countEl.classList.remove('is-ticking');
-        void countEl.offsetWidth;
-        countEl.classList.add('is-ticking');
-      }
-    }
-    function swapFace() {
-      var face = faces[Math.floor(Math.random() * faces.length)];
-      if (!face) return;
-      face.classList.add('is-swapping');
-      setTimeout(function () {
-        face.className = 'fas ' + FACES[Math.floor(Math.random() * FACES.length)];
-      }, 300);
-    }
-    function step() {
-      var delta = (1 + Math.floor(Math.random() * 4)) * (Math.random() < 0.5 ? -1 : 1);
-      n = Math.max(MIN, Math.min(MAX, n + delta));
-      render(true);
-      if (Math.random() < 0.35) swapFace();
-      setTimeout(step, 3500 + Math.random() * 5500);
-    }
-    render(false);
-    setTimeout(step, 3500 + Math.random() * 5500);
-  })();
-
-  // === Certifications: icon tile on top of each card (from its data-icon) ===
+  // Live anonymous visitor presence is handled by js/water-guild-presence.js.\n\n  // === Certifications: icon tile on top of each card (from its data-icon) ===
   (function () {
     Array.prototype.forEach.call(document.querySelectorAll('#certs .cert'), function (card) {
       var cls = card.getAttribute('data-icon') || '';
