@@ -1727,3 +1727,43 @@ html[data-layout="halftone"] .ht-viewers {
 html[data-layout="halftone"] .ht-viewer-faces {
     margin-top: 8px;
 }
+
+
+/* Mobile interactive controls — keep real actions; hide only keyboard hints. */
+@media (max-width: 1023px) {
+  html[data-layout="halftone"].ht-menu-open #ht-side .ht-keys { display: grid; gap: 4px; margin-bottom: 12px; }
+  html[data-layout="halftone"].ht-menu-open #ht-side .ht-keys > div:not([hidden]) { display: block; }
+  html[data-layout="halftone"].ht-menu-open #ht-side .ht-keys > div[hidden] { display: none; }
+  html[data-layout="halftone"].ht-menu-open #ht-side .ht-keys :is(kbd,.ht-kplus,.ama-trigger > span) { display: none; }
+  html[data-layout="halftone"].ht-menu-open #ht-side .ht-keys button { display: flex; width: 100%; min-height: 44px; align-items: center; padding: 8px 0; font-size: 15px; color: var(--text-soft); text-align: left; }
+  html[data-layout="halftone"].ht-menu-open #ht-side .ht-side-foot { flex-shrink: 0; }
+  html[data-layout="halftone"] .ht-tour-pill { display: inline-flex; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 205; }
+  html[data-layout="halftone"] .ht-tour-pill[hidden] { display: none; }
+  html[data-layout="halftone"] .ht-tour-pill button { min-height: 38px; }
+  html[data-layout="halftone"] #tour-sound-enable { bottom: 72px; }
+  html[data-layout="halftone"] #ama-dialog .ama-panel { width: calc(100% - 36px); padding-top: clamp(90px, 24dvh, 180px); }
+  html[data-layout="halftone"] #ama-dialog #ama-input { font-size: clamp(19px, 5.8vw, 32px); }
+  html[data-layout="halftone"] .access-card-stage .stack-ticker { min-width: 0; }
+}
+html[data-layout="halftone"] body.ht-tour-mobile .ht-tour-bubble { position: fixed; left: 12px; right: 12px; top: auto; bottom: 72px; max-width: 380px; margin-inline: auto; transform: none !important; border-radius: 12px; padding: 10px 14px; }
+html[data-layout="halftone"] body.ht-tour-mobile .ht-tour-pill { display: inline-flex; z-index: 205; }
+html[data-layout="halftone"] body.ht-tour-mobile #tour-sound-enable { bottom: 155px; }
+html[data-layout="halftone"] .ht-tt-touch-controls { display: none; }
+@media (max-width: 1023px), (pointer: coarse) {
+  html[data-layout="halftone"] .ht-tt { padding: 16px 12px; overflow-y: auto; align-items: safe center; }
+  html[data-layout="halftone"] .ht-tt-body { gap: 16px; min-width: 0; }
+  html[data-layout="halftone"] .ht-tt-touch-controls { display: flex; justify-content: space-between; width: 100%; gap: 10px; }
+  html[data-layout="halftone"] .ht-tt-touch-controls button { min-height: 44px; padding: 6px 14px; border: 1px solid var(--border-strong); border-radius: 8px; color: var(--text); background: var(--card); font: inherit; cursor: pointer; }
+  html[data-layout="halftone"] .ht-tt-board { display: flex; width: 100%; max-width: 490px; gap: 6px; }
+  html[data-layout="halftone"] .ht-tt-row { justify-content: center; width: 100%; gap: 3px; }
+  html[data-layout="halftone"] .ht-tt-key { flex: 0 1 42px; min-width: 0; padding: 0; height: 44px; touch-action: manipulation; cursor: pointer; }
+  html[data-layout="halftone"] .ht-tt-key.is-space { flex: 1 1 55%; min-width: 0; }
+  html[data-layout="halftone"] .ht-tt-key.is-delete { flex: 0 1 30%; font-size: 11px; }
+  html[data-layout="halftone"] .ht-tt-hint { display: none; }
+  html[data-layout="halftone"] .ht-tt-confirm { flex-wrap: wrap; }
+  html[data-layout="halftone"] .ht-tt.is-result .ht-tt-board { display: none; }
+  html[data-layout="halftone"] .ht-tt-stats, html[data-layout="halftone"] .ht-tt-grid { gap: clamp(12px, 5vw, 26px); }
+  html[data-layout="halftone"] .ht-tt-touch-controls button:focus-visible, html[data-layout="halftone"] .ht-tt-key:focus-visible { outline: 2px solid var(--accent); }
+}
+
+@media (min-width: 1024px) and (pointer: fine) { html[data-layout="halftone"] .ht-tt-key.is-delete { display: none; } }

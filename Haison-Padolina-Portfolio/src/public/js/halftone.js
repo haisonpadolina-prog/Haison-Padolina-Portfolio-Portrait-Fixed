@@ -275,7 +275,16 @@
       { sel: '.ht-bio', at: [0, 0.8], say: "That's the tour. Scroll around and enjoy your stay! ✌️" }
     ];
 
+    var MOBILE_STOPS = [
+      { sel: '.hero-name', at: [0.12, 0.9], say: "Hi! I'm Haison. Welcome to my portfolio!" },
+      { sel: '#about', at: [0.1, 0.1], say: 'Learn a little about me and my technical skills.' },
+      { sel: '#projects', at: [0.1, 0.1], say: 'Explore my projects. Tap the cards or use the arrows.' },
+      { sel: '#experience', at: [0.1, 0.1], say: 'Here is my work and education journey.' },
+      { sel: '#certs', at: [0.1, 0.1], say: 'My certifications and credentials.' },
+      { sel: '#contact', at: [0.1, 0.1], say: 'Get in touch. Thanks for visiting!' }
+    ];
     var desktop = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+    var mobileTour = false;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var startBtn = document.getElementById('ht-tour-start');
 
@@ -430,12 +439,40 @@
       }
     }
 
+    function runMobileStop(i) {
+      if (!alive) return;
+      if (i >= MOBILE_STOPS.length) { stop(); return; }
+      var s = MOBILE_STOPS[i], node = document.querySelector(s.sel);
+      if (!node || !node.getClientRects().length) { runMobileStop(i + 1); return; }
+      cool(); hush(); settling = true;
+      var top = Math.max(0, node.getBoundingClientRect().top + window.scrollY - 82);
+      window.scrollTo({ top: top, behavior: reduce ? 'instant' : 'smooth' });
+      later(function () {
+        settling = false;
+        var r = node.getBoundingClientRect();
+        pos = { x: Math.max(12, Math.min(window.innerWidth - 24, r.left + 12)), y: Math.max(66, Math.min(window.innerHeight - 150, r.top + 12)) };
+        place(); heat(node);
+        if (reduce) {
+          textEl.textContent = s.say; bubble.classList.add('is-speaking');
+          later(function () { runMobileStop(i + 1); }, 2200);
+        } else {
+          type(s.say, false, function () { later(function () { runMobileStop(i + 1); }, 1500); });
+        }
+      }, reduce ? 50 : 650);
+    }
+
     function start() {
-      if (alive || !desktop.matches) return;
+      if (alive) return;
+      mobileTour = !desktop.matches;
       store(SEEN_KEY, '1');
       alive = true;
       touring = true;
       setPill('skip');
+      if (mobileTour) {
+        document.body.classList.add('ht-tour-on', 'ht-tour-mobile');
+        runMobileStop(0);
+        return;
+      }
       var begin = function () {
         settling = false;
         pos = { x: window.innerWidth * 0.66, y: window.innerHeight * 0.6 };
@@ -466,7 +503,8 @@
       cancelAnimationFrame(raf);
       cool();
       hush();
-      document.body.classList.remove('ht-tour-on');
+      document.body.classList.remove('ht-tour-on', 'ht-tour-mobile');
+      mobileTour = false;
       if (portraitLookAt) portraitLookAt(null);
       setPill('again');
     }
@@ -484,7 +522,7 @@
     ['pointerdown', 'wheel', 'touchstart'].forEach(function (name) {
       window.addEventListener(name, takeover, { passive: true });
     });
-    window.addEventListener('scroll', function () { if (alive && !settling && window.scrollY > 40) stop(); }, { passive: true });
+    window.addEventListener('scroll', function () { if (alive && !mobileTour && !settling && window.scrollY > 40) stop(); }, { passive: true });
     window.addEventListener('resize', function () { if (alive) stop(); });
     document.addEventListener('keydown', function (e) {
       if (alive) { stop(); return; }
@@ -725,13 +763,14 @@
       overlay.innerHTML =
         '<div class="ht-tt-veil" data-tt="veil"></div>' +
         '<div class="ht-tt-body">' +
+          '<div class="ht-tt-touch-controls"><button type="button" data-tt="restart">Restart</button><button type="button" data-tt="close" aria-label="Close typing test">Close ×</button></div>' +
           '<div class="ht-tt-stats">' +
             '<div><b data-tt="wpm">0</b><span>wpm</span></div>' +
             '<div><b><span data-tt="acc">100</span><i>%</i></b><span>acc</span></div>' +
             '<div><b><span data-tt="time">0</span><i>s</i></b><span>time</span></div>' +
           '</div>' +
           '<div class="ht-tt-text" aria-hidden="true"><div class="ht-tt-lines" data-tt="lines"></div></div>' +
-          '<div class="ht-tt-board" aria-hidden="true" data-tt="board"></div>' +
+          '<div class="ht-tt-board" role="group" aria-label="On-screen keyboard" data-tt="board"></div>' +
           '<div class="ht-tt-result" aria-live="polite">' +
             '<div class="ht-tt-main"><b class="ht-tt-big" data-tt="rwpm">0</b><span class="ht-tt-cap">words per minute</span></div>' +
             '<div class="ht-tt-grid">' +
@@ -754,14 +793,29 @@
       ROWS.concat([' ']).forEach(function (row) {
         var rowNode = make('div', 'ht-tt-row');
         row.split('').forEach(function (ch) {
-          var key = make('span', 'ht-tt-key' + (ch === ' ' ? ' is-space' : ''), ch === ' ' ? 'space' : ch);
+          var key = make('button', 'ht-tt-key' + (ch === ' ' ? ' is-space' : ''), ch === ' ' ? 'space' : ch);
+          key.type = 'button'; key.tabIndex = -1;
+          key.setAttribute('aria-label', ch === ' ' ? 'Space' : ch);
+          key.addEventListener('click', function () {
+            if (!open || confirming) return;
+            flash(ch); if (ch === ' ') typeSpace(); else typeLetter(ch);
+          });
           key.style.setProperty('--i', n++);
           keyNodes[ch] = key;
           rowNode.appendChild(key);
         });
+        if (row === ' ') {
+          var del = make('button', 'ht-tt-key is-delete', 'delete');
+          del.type = 'button'; del.tabIndex = -1;
+          del.setAttribute('aria-label', 'Backspace');
+          keyNodes.backspace = del;
+          del.addEventListener('click', function () { if (open && !confirming) { flash('backspace'); erase(false); } });
+          rowNode.appendChild(del);
+        }
         ui.board.appendChild(rowNode);
       });
-
+      ui.close.addEventListener('click', close);
+      ui.restart.addEventListener('click', reset);
       ui.veil.addEventListener('click', close);
       ui.again.addEventListener('click', reset);
       document.body.appendChild(overlay);
@@ -1538,6 +1592,12 @@
 
     btn.addEventListener('click', function () { setOpen(true); });
     if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false, true); });
+    // Close the mobile menu before any of these actions opens its overlay.
+    side.addEventListener('click', function (e) {
+      if (isOpen && e.target.closest && e.target.closest('#ama-trigger, #ht-tour-start, #ht-tt-open, #ice-breaker-open')) {
+        setOpen(false, true);
+      }
+    }, true);
     // Following any link closes the menu; section links then scroll as usual
     side.addEventListener('click', function (e) {
       if (isOpen && e.target.closest && e.target.closest('a[href]')) setOpen(false);
